@@ -1,8 +1,8 @@
 class AgentWorkspaceLinux < Formula
   desc "MCP server that gives AI agents a private hidden Linux desktop"
   homepage "https://github.com/agent-sh/agent-workspace-linux"
-  url "https://github.com/agent-sh/agent-workspace-linux/archive/refs/tags/v0.6.4.tar.gz"
-  sha256 "fa7ab9640445fcb84a7e5f3e2ae4b8f6ebd6b047a13b24f3075686770948e385"
+  url "https://github.com/agent-sh/agent-workspace-linux/archive/refs/tags/v0.6.5.tar.gz"
+  sha256 "0458aa998ab680ff33df94f06e6b0a3586b40fb8f977f485404d468d23b81b93"
   license "MIT"
   head "https://github.com/agent-sh/agent-workspace-linux.git", branch: "main"
 
