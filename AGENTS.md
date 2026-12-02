@@ -21,7 +21,7 @@ Validation and CI
 ./scripts/finish.sh
 ```
 
-- This applies Homebrew's `brew style --fix` formatting, including its `shfmt` and ShellCheck rules, verifies repository style, runs the `dev-cask.sh` tests, and audits changed casks.
+- This fixes and verifies style with `scripts/style.sh`, runs the `dev-cask.sh` tests, and audits changed casks. CI uses the same style script and pinned shell formatter.
 - Use focused commands while developing when useful:
 
 ```bash

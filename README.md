@@ -32,7 +32,7 @@ Checks & automation
 ./scripts/finish.sh
 ```
 
-It applies Homebrew's `brew style --fix` formatting (including `shfmt` and ShellCheck), verifies repository style, runs helper tests, and audits changed casks.
+It fixes and verifies repository style, runs helper tests, and audits changed casks. To run the same read-only style check as CI, use `./scripts/style.sh`. Go runs the shfmt version pinned in that script with the shell formatting rules in `.editorconfig`. ShellCheck lints the scripts, and Homebrew checks Ruby and GitHub Actions workflows.
 
 - Use focused cask commands while developing:
 

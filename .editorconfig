@@ -1,0 +1,15 @@
+root = true
+
+[*.sh]
+language_dialect = bash
+indent_style = space
+indent_size = 2
+case_indent = true
+block_next_line = true
+# shfmt can inherit unset options from a developer's personal EditorConfig.
+binary_next_line = false
+function_next_line = false
+keep_padding = false
+space_redirects = false
+simplify = false
+minify = false

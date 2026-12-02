@@ -43,7 +43,11 @@ jobs:
 
       - run: brew test-bot --only-setup
 
-      - run: brew test-bot --only-tap-syntax
+      - run: ./scripts/style.sh
+
+      - run: brew readall --aliases --os=all --arch=all bogdan-d/tap
+
+      - run: brew audit --skip-style --except=installed --tap=bogdan-d/tap
 
   test-bot:
     if: github.event_name == 'pull_request'

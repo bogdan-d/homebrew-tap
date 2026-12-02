@@ -5,13 +5,8 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_ROOT}"
 
-if ! command -v patch >/dev/null
-then
-  brew install patch
-fi
-
-brew style --fix .
-brew style .
+scripts/style.sh --fix
+scripts/style.sh
 tests/dev-cask-test.sh
 
 changed_casks_file="$(mktemp)"
