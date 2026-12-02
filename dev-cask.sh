@@ -6,7 +6,8 @@ TAP_PREFIX="bogdan-d/local-test-"
 TAP_MARKER=".dev-cask-target"
 INSTALL_MARKER=".dev-cask-installed"
 
-usage() {
+usage()
+{
   cat <<'EOF'
 Usage: ./dev-cask.sh <command> [cask_name] [options]
 
@@ -27,18 +28,21 @@ Options:
 EOF
 }
 
-fail() {
+fail()
+{
   echo "Error: $*" >&2
   exit 1
 }
 
-install_receipt() {
+install_receipt()
+{
   local caskroom
   caskroom="$(brew --caskroom "${TAP_CASK_NAME}")"
   printf '%s/.metadata/INSTALL_RECEIPT.json\n' "${caskroom}"
 }
 
-load_owned_tap() {
+load_owned_tap()
+{
   [[ -n "${TAP_NAME:-}" ]] || fail "--tap is required for '${COMMAND}'."
   [[ "${TAP_NAME}" == "${TAP_PREFIX}"* ]] || fail "Refusing non-scratch tap '${TAP_NAME}'."
 
@@ -48,7 +52,8 @@ load_owned_tap() {
   [[ -n "${TAP_CASK_NAME}" ]] || fail "Scratch tap '${TAP_NAME}' has an invalid ownership marker."
 }
 
-cleanup_owned_tap() {
+cleanup_owned_tap()
+{
   local cask_file="${TAP_PATH}/Casks/${TAP_CASK_NAME}.rb"
 
   if [[ -f "${TAP_PATH}/${INSTALL_MARKER}" ]] && brew list --cask "${TAP_CASK_NAME}" >/dev/null 2>&1
@@ -84,7 +89,8 @@ cleanup_owned_tap() {
 }
 
 AUTO_CLEANUP=false
-on_exit() {
+on_exit()
+{
   local status=$?
   local cleanup_status=0
   trap - EXIT

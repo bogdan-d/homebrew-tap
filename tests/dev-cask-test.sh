@@ -6,23 +6,27 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEST_ROOT="$(mktemp -d)"
 trap 'rm -rf "$TEST_ROOT"' EXIT
 
-fail() {
+fail()
+{
   echo "FAIL: $*" >&2
   exit 1
 }
 
-assert_log() {
+assert_log()
+{
   grep -Eq "$1" "${FAKE_BREW_LOG}" || fail "missing log entry: $1"
 }
 
-assert_no_log() {
+assert_no_log()
+{
   if grep -Eq "$1" "${FAKE_BREW_LOG}"
   then
     fail "unexpected log entry: $1"
   fi
 }
 
-setup_case() {
+setup_case()
+{
   local name="$1"
   CASE_ROOT="${TEST_ROOT}/${name}"
   FAKE_BREW_ROOT="${CASE_ROOT}/brew"
@@ -34,7 +38,8 @@ setup_case() {
   export FAKE_BREW_ROOT FAKE_BREW_LOG
 }
 
-run_helper() {
+run_helper()
+{
   (
     cd "${WORK_ROOT}"
     PATH="${TEST_ROOT}/bin:${PATH}" "${REPO_ROOT}/dev-cask.sh" "$@"
