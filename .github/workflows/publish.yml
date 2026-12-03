@@ -1,53 +1,136 @@
-name: brew pr-pull
+name: Publish formula bumps
 
 on:
-  pull_request_target:
-    types:
-      - labeled
+  workflow_run:
+    workflows: ["brew test-bot"]
+    types: [completed]
+
+# A rerun for the same commit must see whether the earlier publisher already merged it.
+concurrency: publish-bottle-${{ github.event.workflow_run.head_sha }}
+
+permissions: {}
 
 jobs:
-  pr-pull:
-    if: contains(github.event.pull_request.labels.*.name, 'pr-pull')
+  find-pr:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/tests.yml' &&
+      startsWith(github.event.workflow_run.head_branch, 'bump-') &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id
+    runs-on: ubuntu-26.04
+    permissions:
+      pull-requests: read
+    outputs:
+      number: ${{ steps.bump.outputs.number }}
+      formula: ${{ steps.bump.outputs.formula }}
+    steps:
+      - name: Find the open formula bump at the tested commit
+        id: bump
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          gh pr list --state open --base "$BASE" --head "$BRANCH" \
+            --json number,author,headRefOid,isCrossRepository,files,changedFiles |
+            jq -r --arg sha "$HEAD_SHA" '.[] | select(
+              .author.login == "app/bogdan-d-tap-bump" and (.isCrossRepository | not) and
+              .headRefOid == $sha and .changedFiles == 1 and
+              (.files[0].path | test("^Formula/[a-zA-Z0-9@+_.-]+[.]rb$"))
+            ) | "number=\(.number)\nformula=\(.files[0].path)"' >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: find-pr
+    if: needs.find-pr.outputs.number != ''
     runs-on: ubuntu-26.04
     permissions:
       actions: read
-      checks: read
       contents: write
-      issues: read
-      pull-requests: write
+      pull-requests: read
+    env:
+      GH_REPO: ${{ github.repository }}
+      BASE: ${{ github.event.repository.default_branch }}
+      PR: ${{ needs.find-pr.outputs.number }}
+      FORMULA: ${{ needs.find-pr.outputs.formula }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      # No `token:` here: it sets a global git auth header that duplicates git-try-push's, making GitHub return 400.
-      - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@6eaeff80e7e5c43087c0e5eb5aa82120399e9c91 # main
+      - uses: Homebrew/actions/setup-homebrew@6eaeff80e7e5c43087c0e5eb5aa82120399e9c91 # main
+      - uses: Homebrew/actions/git-user-config@6eaeff80e7e5c43087c0e5eb5aa82120399e9c91 # main
 
-      - name: Set up git
-        uses: Homebrew/actions/git-user-config@6eaeff80e7e5c43087c0e5eb5aa82120399e9c91 # main
+      - name: Merge the tested head locally
+        run: |
+          git fetch origin "refs/pull/$PR/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          git merge --ff-only "origin/$BASE"
+          git merge --no-ff "$HEAD_SHA" -m "Merge PR #$PR for $FORMULA"
+          brew trust bogdan-d/tap
 
-      # Homebrew refuses to load formulae from a tap it has not been told to trust.
-      - run: brew trust bogdan-d/tap
-
-      - name: Pull bottles
+      - name: Publish the bottle from the successful run
         env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
-        run: brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          gh run download "$RUN_ID" --name bottles_ubuntu-26.04 --dir "$RUNNER_TEMP/bottles"
+          cd "$RUNNER_TEMP/bottles"
+          shopt -s nullglob
+          manifests=(*.bottle.json)
+          archives=(*.bottle.tar.gz)
+          test "${#manifests[@]}" -eq 1
+          test "${#archives[@]}" -eq 1
+          manifest="${manifests[0]}"
+          name="${FORMULA#Formula/}"
+          name="${name%.rb}"
+          tag="$name-$(jq -er '.[].formula.pkg_version' "$manifest")"
+          [[ "$tag" != */* ]]
+          jq -e --arg key "bogdan-d/tap/$name" --arg path "$FORMULA" \
+            --arg archive "${archives[0]}" --arg repo "$GH_REPO" \
+            --arg url "$GITHUB_SERVER_URL/$GH_REPO/releases/download/$tag" \
+            'keys == [$key] and (.[$key] | .formula.tap_git_path == $path and
+              .formula.path == ("Library/Taps/" + $repo + "/" + $path) and .bottle.root_url == $url and
+              (.bottle.tags | keys == ["x86_64_linux"] and .x86_64_linux.local_filename == $archive))' "$manifest" >/dev/null
+          digest="$(jq -er '.[].bottle.tags[].sha256' "$manifest")"
+          printf '%s  %s\n' "$digest" "${archives[0]}" | sha256sum --check --strict
 
-      # `main` requires status checks, which a direct push cannot have; the bump app is on the ruleset's bypass list, GITHUB_TOKEN is not.
-      - name: Create GitHub App token
+          merge_commit="$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          brew bottle --merge --write "$manifest"
+          test "$(git -C "$GITHUB_WORKSPACE" diff --name-only "$merge_commit" HEAD)" = "$FORMULA"
+          brew audit --skip-style "bogdan-d/tap/$name"
+
+          # A previous attempt may already have published the asset before its push failed.
+          asset="$(jq -er '.[].bottle.tags[].filename' "$manifest")"
+          published_digest() {
+            gh release view "$tag" --json isDraft,assets |
+              jq -r --arg asset "$asset" 'select(.isDraft == false) | .assets[] | select(.name == $asset) | .digest'
+          }
+          if [[ "$(published_digest)" != "sha256:$digest" ]]; then
+            brew pr-upload --upload-only
+          fi
+          test "$(published_digest)" = "sha256:$digest"
+
+      - name: Create GitHub App token for the protected branch
         id: app-token
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           client-id: ${{ secrets.BUMP_APP_CLIENT_ID }}
           private-key: ${{ secrets.BUMP_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: read
 
-      - name: Push commits
-        uses: Homebrew/actions/git-try-push@6eaeff80e7e5c43087c0e5eb5aa82120399e9c91 # main
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          branch: main
-
-      - name: Delete branch
-        if: github.event.pull_request.head.repo.fork == false
+      - name: Land the PR and bottle commit together
         env:
-          BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: git push --delete origin "$BRANCH"
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh auth setup-git
+          for attempt in 1 2 3; do
+            git fetch origin "$BASE"
+            git merge --no-edit FETCH_HEAD
+            current="$(gh pr view "$PR" --json state,baseRefName,headRefOid --jq '[.state,.baseRefName,.headRefOid] | join(" ")')"
+            test "$current" = "OPEN $BASE $HEAD_SHA"
+            if git push origin "HEAD:refs/heads/$BASE"; then exit 0; fi
+            echo "Push attempt $attempt failed for PR #$PR"
+          done
+          exit 1
