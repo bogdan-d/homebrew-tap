@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
+shopt -s inherit_errexit
 
 TAP_PREFIX="bogdan-d/local-test-"
 TAP_MARKER=".dev-cask-target"

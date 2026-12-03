@@ -120,7 +120,8 @@ jobs:
           # Include older open bump PRs so transient merge failures are retried.
           for pr_number in $(gh pr list --author "app/$APP_SLUG" --search "Created by \`brew bump\`" --json number --jq '.[].number'); do
             # Formula bumps are merged by `brew pr-pull` so their bottles get published; see bottle-bumps.yml.
-            if gh pr view "$pr_number" --json files --jq '.files[].path' | grep -q '^Formula/'; then
+            changes_formula="$(gh pr view "$pr_number" --json files --jq 'any(.files[]; .path | startswith("Formula/"))')"
+            if [[ "$changes_formula" == true ]]; then
               echo "PR #$pr_number changes a formula; leaving it for pr-pull."
               continue
             fi
