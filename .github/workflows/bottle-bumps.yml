@@ -40,7 +40,8 @@ jobs:
             exit 0
           fi
 
-          if ! gh pr view "$pr_number" --json files --jq '.files[].path' | grep -q '^Formula/'; then
+          changes_formula="$(gh pr view "$pr_number" --json files --jq 'any(.files[]; .path | startswith("Formula/"))')"
+          if [[ "$changes_formula" == false ]]; then
             echo "PR #$pr_number changes no formula; auto-merge handles it."
             exit 0
           fi
