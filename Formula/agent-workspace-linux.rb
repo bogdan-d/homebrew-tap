@@ -12,8 +12,8 @@ class AgentWorkspaceLinux < Formula
   end
 
   bottle do
-    root_url "https://github.com/bogdan-d/homebrew-tap/releases/download/agent-workspace-linux-0.7.0"
-    sha256 cellar: :any, x86_64_linux: "6006bec63f3c2276eac450ed7c2811b90fe4830e16ec221b7a541f30d00fce12"
+    root_url "https://github.com/bogdan-d/homebrew-tap/releases/download/agent-workspace-linux-0.8.0"
+    sha256 cellar: :any, x86_64_linux: "0c3b667b3c7c1bc935fd7622d8f4936440608b3aad5c0688ec803486247f3e3b"
   end
 
   depends_on "pkgconf" => :build
