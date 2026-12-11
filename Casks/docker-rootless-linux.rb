@@ -2,8 +2,8 @@ cask "docker-rootless-linux" do
   arch intel: "x86_64"
   os linux: "linux"
 
-  version "29.10.1"
-  sha256 "061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962"
+  version "29.10.2"
+  sha256 "6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9"
 
   url "https://download.docker.com/linux/static/stable/#{arch}/docker-#{version}.tgz"
   name "Docker Rootless"
