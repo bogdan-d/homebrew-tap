@@ -1,8 +1,8 @@
 cask "paseo-linux" do
   os linux: "linux"
 
-  version "0.20.3"
-  sha256 "745912ae16d2fb1d1cd51e568ee06ce8fb6de24b09ab1ef30f17b1ef69e94e6a"
+  version "0.21.1"
+  sha256 "2f8b4b6655529d71dbdf4cf98d02d275a6ae5010412646fed465e997cc1817be"
 
   url "https://github.com/getpaseo/paseo/releases/download/v#{version}/Paseo-#{version}-x64.tar.gz"
   name "Paseo"
