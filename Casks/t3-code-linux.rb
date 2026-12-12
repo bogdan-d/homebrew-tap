@@ -1,8 +1,8 @@
 cask "t3-code-linux" do
   os linux: "linux"
 
-  version "0.1.15"
-  sha256 "ae074f49116a0312f14274bbed140e36e91fd1fb4d3ff68795970fe9c27333a9"
+  version "0.1.16"
+  sha256 "a2ac3008b3335247ec097d3e09d08caf43ce7187fd40f46f930f0d4e4313c8de"
 
   url "https://github.com/pingdotgg/t3code/releases/download/v#{version}/T3-Code-x86_64.AppImage"
   name "T3 Code"
