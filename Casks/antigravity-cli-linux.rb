@@ -4,11 +4,11 @@ cask "antigravity-cli-linux" do
   livecheck_arch = on_arch_conditional arm: "arm64", intel: "amd64"
   os linux: "linux"
 
-  version "1.5.29,4984632496750592"
-  sha256 arm:          "b9669b72775e0fe604ae71389b2b4fd34bf4a0dc8ed4edae7806349a677a6a20",
-         intel:        "617ab53be8c77ad6c496ca9d3d108f569612b82785d639c69c45b0075b263555",
-         arm64_linux:  "b9669b72775e0fe604ae71389b2b4fd34bf4a0dc8ed4edae7806349a677a6a20",
-         x86_64_linux: "617ab53be8c77ad6c496ca9d3d108f569612b82785d639c69c45b0075b263555"
+  version "1.5.30,6546581994995712"
+  sha256 arm:          "7e03cd5ba796e4ee2c961e3085a1fe6561e7bb554e5f27f4c7535171c33ed192",
+         intel:        "716f4af3c71492cb6b42a71bce39cce7f861c301f6919ba5348c295adb036060",
+         arm64_linux:  "7e03cd5ba796e4ee2c961e3085a1fe6561e7bb554e5f27f4c7535171c33ed192",
+         x86_64_linux: "716f4af3c71492cb6b42a71bce39cce7f861c301f6919ba5348c295adb036060"
 
   url "https://storage.googleapis.com/antigravity-public/antigravity-cli/#{version.csv.first}-#{version.csv.second}/linux-#{arch}/cli_linux_#{file_arch}.tar.gz"
   name "Google Antigravity CLI"
