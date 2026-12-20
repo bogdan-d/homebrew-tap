@@ -12,8 +12,8 @@ class ComputerUseLinux < Formula
   end
 
   bottle do
-    root_url "https://github.com/bogdan-d/homebrew-tap/releases/download/computer-use-linux-0.7.72"
-    sha256 cellar: :any, x86_64_linux: "ec08db191e58558615be1ececf2149536d409183f7276b8a8e3dfe5073e1ee14"
+    root_url "https://github.com/bogdan-d/homebrew-tap/releases/download/computer-use-linux-0.7.73"
+    sha256 cellar: :any, x86_64_linux: "a56641fdbd9e88fe287067ae6262297737cd155946098b87937a0647ad41bc57"
   end
 
   depends_on "rust" => :build
