@@ -3,9 +3,7 @@ cask "vscodium-linux" do
   os linux: "linux"
 
   version "1.143.17232"
-  sha256 arm:          "9f270ae242561812acd02be9cf5c13c848da359b356327adfe44b815a9532309",
-         intel:        "ca1895aa040bd91a09c709d79eac7862d8c1aa0237fdc25b503deeb8bcd87efd",
-         arm64_linux:  "9f270ae242561812acd02be9cf5c13c848da359b356327adfe44b815a9532309",
+  sha256 arm64_linux:  "9f270ae242561812acd02be9cf5c13c848da359b356327adfe44b815a9532309",
          x86_64_linux: "ca1895aa040bd91a09c709d79eac7862d8c1aa0237fdc25b503deeb8bcd87efd"
 
   url "https://github.com/VSCodium/vscodium/releases/download/#{version}/VSCodium-linux-#{arch}-#{version}.tar.gz"

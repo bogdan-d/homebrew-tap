@@ -3,9 +3,7 @@ cask "visual-studio-code-linux" do
   os linux: "linux"
 
   version "1.151.1"
-  sha256 arm:          "29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404",
-         intel:        "c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255",
-         arm64_linux:  "29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404",
+  sha256 arm64_linux:  "29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404",
          x86_64_linux: "c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255"
 
   url "https://update.code.visualstudio.com/#{version}/linux-#{arch}/stable"
