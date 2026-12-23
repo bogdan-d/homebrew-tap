@@ -2,8 +2,8 @@ cask "buildbox" do
   arch intel: "x86_64"
   os linux: "linux"
 
-  version "1.3.52"
-  sha256 "88fabb10a5c4b8ba4d7614cbca46427533fda82e49237a920f61fd4d32edb7ff"
+  version "1.4.32"
+  sha256 "37d39502cd7b4bddc06cfce21383d36ac1e44497c44028ac4ca44c0ab852d0b7"
 
   url "https://gitlab.com/BuildGrid/buildbox/buildbox-integration/-/releases/#{version}/downloads/buildbox-x86_64-linux-gnu.tgz"
   name "Buildbox"
