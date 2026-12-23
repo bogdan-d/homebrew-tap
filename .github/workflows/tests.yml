@@ -93,6 +93,14 @@ jobs:
 
       - run: brew test-bot --only-formulae
 
+      # This lives in a required job so that auto-merge waits for it.
+      - name: Install changed casks
+        shell: bash # Enables pipefail, so a failed diff cannot pass as "no changes".
+        run: |
+          git diff --name-only --diff-filter=AMR "$GITHUB_SHA^1" "$GITHUB_SHA" -- 'Casks/*.rb' |
+            xargs -r -n1 basename -s .rb |
+            xargs -r -n1 ./dev-cask.sh install
+
       - name: Upload bottles as artifact
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
