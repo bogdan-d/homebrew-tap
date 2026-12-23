@@ -11,8 +11,9 @@ cask "buildbox" do
   homepage "https://gitlab.com/BuildGrid/buildbox"
 
   livecheck do
-    url "https://gitlab.com/BuildGrid/buildbox/buildbox-integration/-/releases"
-    regex(/href=.*?buildbox[._-]v?(\d+(?:\.\d+)+)\.tgz/i)
+    url "https://gitlab.com/BuildGrid/buildbox/buildbox-integration/-/releases/permalink/latest"
+    regex(%r{/releases/v?(\d+(?:\.\d+)+)$}i)
+    strategy :header_match
   end
 
   depends_on arch: :x86_64
