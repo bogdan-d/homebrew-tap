@@ -4,9 +4,7 @@ cask "antigravity-ide-linux" do
   os linux: "linux"
 
   version "2.10.0,5643617398816768"
-  sha256 arm:          "78502e6ee178a341126d0836f0b7a1db8c1dbd61428ab80fdee56f48a06066a3",
-         intel:        "f95d60362a342e7a19186825b4dde57d5031eb9d1c820519a967ed2fc824d09d",
-         arm64_linux:  "78502e6ee178a341126d0836f0b7a1db8c1dbd61428ab80fdee56f48a06066a3",
+  sha256 arm64_linux:  "78502e6ee178a341126d0836f0b7a1db8c1dbd61428ab80fdee56f48a06066a3",
          x86_64_linux: "f95d60362a342e7a19186825b4dde57d5031eb9d1c820519a967ed2fc824d09d"
 
   url "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/#{version.csv.first}-#{version.csv.second}/linux-#{arch}/Antigravity%20IDE.tar.gz"
