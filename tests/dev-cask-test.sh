@@ -73,7 +73,9 @@ case "$1" in
     printf '%s\n' "$path"
     ;;
   --caskroom)
-    printf '%s/caskroom/%s\n' "$FAKE_BREW_ROOT" "$2"
+    # Like Homebrew, reject a short name that also exists in another tap.
+    [[ "$2" == */*/* ]] || exit 1
+    printf '%s/caskroom/%s\n' "$FAKE_BREW_ROOT" "${2##*/}"
     ;;
   list)
     [[ "$2" == "--cask" ]]

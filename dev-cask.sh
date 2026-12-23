@@ -38,7 +38,7 @@ fail()
 install_receipt()
 {
   local caskroom
-  caskroom="$(brew --caskroom "${TAP_CASK_NAME}")"
+  caskroom="$(brew --caskroom "${TAP_NAME}/${TAP_CASK_NAME}")"
   printf '%s/.metadata/INSTALL_RECEIPT.json\n' "${caskroom}"
 }
 
