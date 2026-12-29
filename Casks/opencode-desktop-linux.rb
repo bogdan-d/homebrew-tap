@@ -1,8 +1,8 @@
 cask "opencode-desktop-linux" do
   os linux: "linux"
 
-  version "2.6.7"
-  sha256 "75c506b5c0b7c4058bd2238703a6cf38b8541fb9c5e82a147a1ecbf27252d874"
+  version "2.7.0"
+  sha256 "532bad91b1a82b98ddb584491f22e08acd9f9264e7f469c6539a880d37634a25"
 
   url "https://github.com/anomalyco/opencode/releases/download/v#{version}/opencode-desktop-linux-x86_64.rpm"
   name "OpenCode"
