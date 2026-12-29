@@ -4,9 +4,9 @@ cask "antigravity-cli-linux" do
   livecheck_arch = on_arch_conditional arm: "arm64", intel: "amd64"
   os linux: "linux"
 
-  version "1.6.4,4620199824064512"
-  sha256 arm64_linux:  "eeade1b2b4f13bb950c1eceea202ba3ed3476ddc09a356ee442c711293361564",
-         x86_64_linux: "67034c90fbd89a50bf474a1031c2aef8a4af9233ee9bab085a103636cd417ff0"
+  version "1.6.5,6320729260687360"
+  sha256 arm64_linux:  "d6e8f61839a3a4a6fa9e81c2c2621dca02949173f1fa6bc5676f89b8b65abd77",
+         x86_64_linux: "308f1921e3148e6bd0a3414c033b2e131eca530016c633bb3a0283c7c2d5130b"
 
   url "https://storage.googleapis.com/antigravity-public/antigravity-cli/#{version.csv.first}-#{version.csv.second}/linux-#{arch}/cli_linux_#{file_arch}.tar.gz"
   name "Google Antigravity CLI"
