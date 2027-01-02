@@ -1,8 +1,8 @@
 class ComputerUseLinux < Formula
   desc "MCP server and CLI that lets AI agents observe and control the Linux desktop"
   homepage "https://github.com/agent-sh/computer-use-linux"
-  url "https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.83.tar.gz"
-  sha256 "2747a8cbd92026c6f9cdfd38a79042b7e574e9c500fe75e0c6eacb455d938d75"
+  url "https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.84.tar.gz"
+  sha256 "1ddab8872278ef73a590793671e374b25152922daac481e4b0a92e191ded9c2c"
   license "MIT"
   head "https://github.com/agent-sh/computer-use-linux.git", branch: "main"
 
